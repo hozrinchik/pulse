@@ -1,4 +1,4 @@
-const SUPABASE_URL = 'https://xsdizlsnxxvmkeoxpwbr.supabase.co';
+const SUPABASE_URL = 'https://black-blood-proxy.v0856685.workers.dev';
 const SUPABASE_KEY = 'sb_publishable_Z9g2JTqNzPPnQQYjB5yC5g_c6JQpgPA';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
