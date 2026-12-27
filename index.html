@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Blood Messenger</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+  <div id="authScreen" class="auth-box">
+    <h2>BLACK BLOOD</h2>
+    <input type="text" id="usernameInput" placeholder="Никнейм (для регистрации)">
+    <input type="email" id="emailInput" placeholder="Email">
+    <input type="password" id="passwordInput" placeholder="Пароль (мин. 6 символов)">
+    <div class="auth-btns">
+      <button id="loginBtn">Войти</button>
+      <button id="registerBtn" class="secondary">Регистрация</button>
+    </div>
+    <div id="authMsg" class="error"></div>
+  </div>
+
+  <div id="chatScreen" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand-bar">BLACK BLOOD</div>
+      <div class="profile-bar">
+        <span id="currentUserLabel"></span>
+        <button id="logoutBtn">Выйти</button>
+      </div>
+      <div class="chat-list" id="chatList"></div>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header" id="chatTitle">Общий чат</header>
+      <div class="messages" id="messagesBox"></div>
+      <form class="input-bar" id="msgForm">
+        <label class="file-btn">
+          📎
+          <input type="file" id="fileInput" hidden>
+        </label>
+        <input type="text" id="msgInput" placeholder="Написать сообщение..." autocomplete="off">
+        <button type="submit">➤</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
