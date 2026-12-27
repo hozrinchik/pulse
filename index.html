@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Black Blood Messenger</title>
   <link rel="stylesheet" href="style.css">
-     <script>document.write('<scr'+'ipt src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></scr'+'ipt>');</script>
 </head>
 <body>
   <div id="authScreen" class="auth-box">
@@ -14,8 +13,8 @@
     <input type="email" id="emailInput" placeholder="Email">
     <input type="password" id="passwordInput" placeholder="Пароль (мин. 6 символов)">
     <div class="auth-btns">
-      <button id="loginBtn">Войти</button>
-      <button id="registerBtn" class="secondary">Регистрация</button>
+      <button type="button" id="loginBtn">Войти</button>
+      <button type="button" id="registerBtn" class="secondary">Регистрация</button>
     </div>
     <div id="authMsg" class="error"></div>
   </div>
@@ -25,7 +24,7 @@
       <div class="brand-bar">BLACK BLOOD</div>
       <div class="profile-bar">
         <span id="currentUserLabel"></span>
-        <button id="logoutBtn">Выйти</button>
+        <button type="button" id="logoutBtn">Выйти</button>
       </div>
       <div class="chat-list" id="chatList"></div>
     </aside>
@@ -44,6 +43,15 @@
     </main>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    const s1 = document.createElement('script');
+    s1.src = 'https://cdn.' + 'jsdelivr.net/npm/@supabase/supabase-js@2';
+    s1.onload = () => {
+      const s2 = document.createElement('script');
+      s2.src = 'app.js?v=3';
+      document.body.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  </script>
 </body>
 </html>
