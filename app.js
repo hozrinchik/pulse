@@ -1,5 +1,5 @@
-const SUPABASE_URL = 'https://supabase.co';
-const SUPABASE_KEY = 'https://xsdizlsnxxvmkeoxpwbr.supabase.co/rest/v1/PUBLISHABLE_KEY';
+const SUPABASE_URL = 'https://xsdizlsnxxvmkeoxpwbr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Z9g2JTqNzPPnQQYjB5yC5g_c6JQpgPA';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
