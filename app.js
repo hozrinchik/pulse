@@ -24,7 +24,7 @@ document.getElementById('registerBtn').addEventListener('click', async () => {
     return;
   }
   if (data.user) {
-    await sb.from('profiles').insert({ id: data.user.id, username });
+    await sb.from('profiles').upsert({ id: data.user.id, username });
     initApp(data.user);
   }
 });
@@ -50,6 +50,12 @@ async function initApp(user) {
   authScreen.classList.add('hidden');
   chatScreen.classList.remove('hidden');
 
+  const { data: existingProfile } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
+  if (!existingProfile) {
+    const fallbackName = currentUser.email.split('@')[0];
+    await sb.from('profiles').insert({ id: currentUser.id, username: fallbackName });
+  }
+
   await loadUsers();
   document.getElementById('currentUserLabel').textContent = usersMap[currentUser.id] || currentUser.email;
   await loadMessages();
@@ -57,11 +63,9 @@ async function initApp(user) {
   sb.channel('realtime-chat')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
       const m = payload.new;
+      if (m.sender_id === currentUser.id) return;
       const isGlobal = activeRecipient === null && m.recipient_id === null;
-      const isDirect = activeRecipient !== null && (
-        (m.sender_id === currentUser.id && m.recipient_id === activeRecipient) ||
-        (m.sender_id === activeRecipient && m.recipient_id === currentUser.id)
-      );
+      const isDirect = activeRecipient !== null && m.sender_id === activeRecipient && m.recipient_id === currentUser.id;
       if (isGlobal || isDirect) appendMessage(m);
     })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'profiles' }, () => loadUsers())
@@ -166,22 +170,30 @@ document.getElementById('msgForm').addEventListener('submit', async e => {
 
   if (file) {
     const path = `${Date.now()}_${file.name}`;
-    const { error } = await sb.storage.from('chat-files').upload(path, file);
-    if (!error) {
-      const { data } = sb.storage.from('chat-files').getPublicUrl(path);
-      file_url = data.publicUrl;
-      file_name = file.name;
+    const { error: uploadErr } = await sb.storage.from('chat-files').upload(path, file);
+    if (uploadErr) {
+      alert('Ошибка загрузки файла: ' + uploadErr.message);
+      return;
     }
+    const { data } = sb.storage.from('chat-files').getPublicUrl(path);
+    file_url = data.publicUrl;
+    file_name = file.name;
   }
 
-  await sb.from('messages').insert({
+  const { data: inserted, error } = await sb.from('messages').insert({
     sender_id: currentUser.id,
     recipient_id: activeRecipient,
     content,
     file_url,
     file_name
-  });
+  }).select().single();
 
+  if (error) {
+    alert('Ошибка отправки: ' + error.message);
+    return;
+  }
+
+  if (inserted) appendMessage(inserted);
   input.value = '';
   fileInput.value = '';
 });
